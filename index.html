@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حرف — ملعب الخط العربي</title>
+<meta name="description" content="جرّب الخطوط العربية على نصك: المقاس والوزن والتباعد، وخد كود CSS جاهز.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;600;900&family=Reem+Kufi:wght@400;600&family=Rubik:wght@300;500;700&family=Almarai:wght@300;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="studio">
+
+  <header class="bar">
+    <div class="bar__brand">
+      <span class="bar__logo">حرف</span>
+      <span class="bar__tag">ملعب الخط العربي</span>
+    </div>
+    <div class="bar__actions">
+      <button class="mini" id="randomize" type="button">جرّب شكل عشوائي</button>
+      <button class="mini mini--solid" id="copyCss" type="button">انسخ CSS</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="canvas">
+      <div class="canvas__label">
+        <span id="sampleLabel">عينة حيّة</span>
+        <span class="canvas__meta" id="meta">—</span>
+      </div>
+      <div class="stage" id="stage">
+        <p class="sample" id="sample" contenteditable="true" spellcheck="false" dir="rtl">الخط العربي مساحة، والسطر الواحد ممكن يغيّر مزاج الصفحة كلها.</p>
+      </div>
+      <p class="canvas__hint">اضغط على النص واكتب اللي انت عايزه — التغييرات بتظهر فوراً.</p>
+      <div class="presets" id="presets"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="group">
+        <label class="field">
+          <span class="field__label">الخط</span>
+          <select id="font"></select>
+        </label>
+        <label class="field">
+          <span class="field__label">الاتجاه</span>
+          <div class="segmented" id="dir">
+            <button type="button" data-dir="rtl" class="is-on">عربي RTL</button>
+            <button type="button" data-dir="ltr">LTR</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="group">
+        <label class="field">
+          <span class="field__label">المقاس <b id="sizeVal">56px</b></span>
+          <input id="size" type="range" min="18" max="120" step="1" value="56">
+        </label>
+        <label class="field">
+          <span class="field__label">الوزن <b id="weightVal">400</b></span>
+          <input id="weight" type="range" min="300" max="900" step="100" value="400">
+        </label>
+        <label class="field">
+          <span class="field__label">ارتفاع السطر <b id="lineVal">1.6</b></span>
+          <input id="line" type="range" min="1" max="2.4" step="0.05" value="1.6">
+        </label>
+        <label class="field">
+          <span class="field__label">تباعد الحروف <b id="trackVal">0</b></span>
+          <input id="track" type="range" min="-2" max="12" step="0.5" value="0">
+        </label>
+      </div>
+
+      <div class="group">
+        <span class="field__label">المحاذاة</span>
+        <div class="segmented" id="align">
+          <button type="button" data-align="right" class="is-on">يمين</button>
+          <button type="button" data-align="center">وسط</button>
+          <button type="button" data-align="left">شمال</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="field__label">اللون</span>
+        <div class="swatches" id="swatches"></div>
+      </div>
+
+      <div class="output">
+        <span class="output__label">CSS</span>
+        <pre id="cssOut">font-family: …;</pre>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">حرف — أداة تجريبية لتجربة الخطوط العربية. كل حاجة بتتحسب في المتصفح.</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
